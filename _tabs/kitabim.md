@@ -4,48 +4,30 @@ icon: fas fa-book
 order: 5
 ---
 
-## Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık
+<div style="display: flex; flex-wrap: wrap; gap: 2.2rem; align-items: flex-start; margin-top: 1.5rem;">
+  <div style="flex: 0 0 240px; max-width: 100%; margin: 0 auto; text-align: center;">
+    <img src="/assets/img/kitabim/kitap-3d.png" alt="Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık 3D Kapak" style="width: 100%; height: auto; filter: drop-shadow(-8px 14px 18px rgba(0,0,0,0.75));">
+  </div>
 
-![Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık Kapak](/assets/img/kitabim/kapak-baski.png){: width="320" .shadow .rounded-10 }
+  <div style="flex: 1 1 320px;">
+    <h2 style="margin-top: 0; color: #d4a359;">Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık</h2>
 
-> *"Gölgelerin derinliklerinde kaybolan bir ruhun acı dolu çığlıklarıyla tanışmaya hazır olun. İç dünyanın karmaşık labirentlerinde yol alırken, unutulmuş hatıraların izlerini takip edeceksiniz.*
->
-> *Bu destansı derleme, sıradanlığın gri örtüsünü yırtan ve ruhun en karanlık kuytularında gezinen olağanüstü bir anlatıma sahip. İmgelerin büyüsü ve kelimelerin derin dokusu, okuyucuyu kendine çeken bir mistisizmle dokunuyor.*
->
-> *Yalnızlıkla beslenen, ruhun derinliklerinde yankılanan çaresizliklerin ve umutların destanı bu sayfalarda can buluyor. Aşkın gölgesinde kaybolan kalplerin hikayesi, kaybolan zamanın akışında sarhoş olmanızı sağlayacak.*
->
-> *Her satır, yüreğinizin en ücra köşelerine dokunacak, kederin ve sevincin derinliklerine inebilecek cesareti arayacak. Kurgu ve gerçeklik arasında salınan bu anlatı, varoluşun sırrını sorgulamanızı ve derin bir içsel yolculuğa çıkmanızı sağlayacak.*
->
-> *Bu mistik eserin büyüsüne kapılmak için hazır mısınız? Korku ve umut arasında sallanan bir ruhun yolculuğuna şahitlik etmek için sayfaları çevirmeye başlayın."*
+    <blockquote style="border-left: 3px solid #d4a359; padding-left: 1rem; font-style: italic; opacity: 0.92;">
+      "Gölgelerin derinliklerinde kaybolan bir ruhun acı dolu çığlıklarıyla tanışmaya hazır olun. İç dünyanın karmaşık labirentlerinde yol alırken, unutulmuş hatıraların izlerini takip edeceksiniz.
+      <br><br>
+      Bu destansı derleme, sıradanlığın gri örtüsünü yırtan ve ruhun en karanlık kuytularında gezinen olağanüstü bir anlatıma sahip. İmgelerin büyüsü ve kelimelerin derin dokusu, okuyucuyu kendine çeken bir mistisizmle dokunuyor.
+      <br><br>
+      Yalnızlıkla beslenen, ruhun derinliklerinde yankılanan çaresizliklerin ve umutların destanı bu sayfalarda can buluyor. Aşkın gölgesinde kaybolan kalplerin hikayesi, kaybolan zamanın akışında sarhoş olmanızı sağlayacak.
+      <br><br>
+      Her satır, yüreğinizin en ücra köşelerine dokunacak, kederin ve sevincin derinliklerine inebilecek cesareti arayacak. Kurgu ve gerçeklik arasında salınan bu anlatı, varoluşun sırrını sorgulamanızı ve derin bir içsel yolculuğa çıkmanızı sağlayacak.
+      <br><br>
+      Bu mistik eserin büyüsüne kapılmak için hazır mısınız? Korku ve umut arasında sallanan bir ruhun yolculuğuna şahitlik etmek için sayfaları çevirmeye başlayın."
+    </blockquote>
 
----
-
-### Temin ve Okur Yorumları
-
-Kitabı incelemek, okur yorumlarına göz atmak ve sipariş vermek için aşağıdaki bağlantıyı kullanabilirsiniz:
-
-* **[Kitapyurdu — Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık](https://www.kitapyurdu.com/kitap/sonsuz-bir-delilik-cemberinde-yitik-yalnizlik-/656754.html)**
-
----
-
-### Kitaptan Kareler
-
-![Kitap Görseli 1](/assets/img/kitabim/20230918_150442-1.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 2](/assets/img/kitabim/20230918_150448.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 3](/assets/img/kitabim/20230918_150512.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 4](/assets/img/kitabim/20230918_150607.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 5](/assets/img/kitabim/20230918_150713.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 6](/assets/img/kitabim/20230918_150955-2.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 7](/assets/img/kitabim/20230918_151053.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 8](/assets/img/kitabim/20230918_151211.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 9](/assets/img/kitabim/20230918_151222.jpg){: .shadow .rounded-10 }
-
-![Kitap Görseli 10](/assets/img/kitabim/20230918_151246-1.jpg){: .shadow .rounded-10 }
+    <div style="margin-top: 1.5rem;">
+      <a href="https://www.kitapyurdu.com/kitap/sonsuz-bir-delilik-cemberinde-yitik-yalnizlik-/656754.html" target="_blank" rel="noopener" style="display: inline-block; padding: 0.7rem 1.4rem; background: rgba(212, 163, 89, 0.14); border: 1px solid #d4a359; color: #d4a359; border-radius: 8px; text-decoration: none; font-weight: 600;">
+        Kitapyurdu'nda İncele & Sipariş Ver →
+      </a>
+    </div>
+  </div>
+</div>

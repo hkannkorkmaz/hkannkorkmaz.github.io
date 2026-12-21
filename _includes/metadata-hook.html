@@ -14,6 +14,12 @@
     box-shadow: 0 0 18px rgba(212, 163, 89, 0.15);
   }
 
+  /* Profil fotoğrafını sinematik siyah-beyaz tona çevir */
+  #avatar img {
+    filter: grayscale(100%) contrast(115%) brightness(92%);
+    transition: filter 0.3s ease;
+  }
+
   /* 3. Kart boyutunu bozmadan sadece ince kenarlık parıltısı */
   #post-list .card-wrapper {
     transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
