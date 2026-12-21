@@ -12,9 +12,9 @@ timezone: Europe/Istanbul
 # jekyll-seo-tag settings
 # ↓ --------------------------
 
-title: Hakan Korkmaz # Blogunun ana başlığı (İstediğin gibi değiştirebilirsin)
+title: Hakan Korkmaz
 
-tagline: Kişisel Notlar, Hikayeler ve Yazılar # Başlığın altındaki kısa açıklama
+tagline: Kişisel Notlar, Hikayeler ve Yazılar
 
 description: >-
   Kişisel blog, denemeler, hikayeler ve notlar.
@@ -26,11 +26,11 @@ github:
   username: hkannkorkmaz
 
 twitter:
-  username: # Varsa Twitter/X kullanıcı adını yazabilirsin
+  username:
 
 social:
   name: Hakan Korkmaz
-  email: # İletişim e-postanı yazabilirsin (istemiyorsan boş bırak)
+  email:
   fediverse_handle:
   links:
     - https://github.com/hkannkorkmaz
@@ -143,7 +143,7 @@ collections:
     sort_by: order
 
 defaults:
-- scope:
+  - scope:
       path: ""
       type: posts
     values:
@@ -151,11 +151,11 @@ defaults:
       comments: true
       toc: true
       permalink: /posts/:title/
-- scope:
+  - scope:
       path: _drafts
     values:
       comments: false
-- scope:
+  - scope:
       path: ""
       type: tabs
     values:
@@ -175,15 +175,15 @@ compress_html:
     envs: [development]
 
 exclude:
-- "*.gem"
-- "*.gemspec"
-- docs
-- tools
-- README.md
-- LICENSE
-- purgecss.js
-- "*.config.js"
-- "package*.json"
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
 
 jekyll-archives:
   enabled: [categories, tags]
