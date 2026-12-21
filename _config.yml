@@ -31,11 +31,18 @@ twitter:
   username:
 
 social:
+  # Change to your full name.
+  # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Hakan Korkmaz
-  email:
-  fediverse_handle:
+  email: korkmazhakan2@hotmail.com
   links:
+    # The first element serves as the copyright owner's link
     - https://github.com/hkannkorkmaz
+    - https://x.com/hkannkorkmaz
+    - https://www.instagram.com/hkannkorkmaz/
+    - https://www.linkedin.com/in/hakan-korkmaz-12b563181/
+    - https://www.kitapyurdu.com/kitap/sonsuz-bir-delilik-cemberinde-yitik-yalnizlik-/656754.html
+    - https://1000kitap.com/yazar/hakan-korkmaz-1
 
 # Site Verification Settings
 webmaster_verifications:
