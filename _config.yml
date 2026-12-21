@@ -117,7 +117,7 @@ pwa:
   enabled: false
   cache:
     enabled: false
-    deny_paths:
+    deny_paths: null
 
 paginate: 10
 
