@@ -1,0 +1,57 @@
+layout:
+  post: Yazı
+  category: Kategori
+  tag: Etiket
+
+tabs:
+  home: Ana Sayfa
+  categories: Kategoriler
+  tags: Etiketler
+  archives: Arşiv
+  about: Biyografi
+
+post:
+  written_by: Yazar
+  posted: Yayınlandı
+  updated: Güncellendi
+  words: kelime
+  pageview_measure: görüntülenme
+  read_time:
+    unit: dk
+    prompt: okuma
+  relate_posts: İlginizi Çekebilecek Diğer Yazılar
+  share: Paylaş
+  button:
+    next: Sonraki
+    previous: Önceki
+    copy_code:
+      succeed: Kopyalandı!
+    share_link:
+      title: Bağlantıyı kopyala
+      succeed: Bağlantı panoya kopyalandı!
+
+date_format:
+  tooltip: "%d %B %Y, %H:%M"
+  post:
+    long: "%d %b %Y"
+    short: "%d %b"
+
+panel:
+  lastmod: Son Güncellenenler
+  trending_tags: Öne Çıkan Etiketler
+  toc: İçindekiler
+
+search:
+  hint: Ara...
+  cancel: İptal
+  no_results: Sonuç bulunamadı.
+
+pin_prompt: Sabitlendi
+
+categories:
+  category_measure:
+    singular: kategori
+    plural: kategori
+  post_measure:
+    singular: yazı
+    plural: yazı
