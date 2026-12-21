@@ -4,7 +4,7 @@ date: 2024-11-14
 categories: 
   - "inceleme"
 image:
-  path: /assets/img/posts/2024-11-14-hayal-kirikliginin-elektrikli-ruyalari-neuromancer-ve-dusen-yildiz/dallc2b7e-2024-11-10-21.06.46-a-cyberpunk-style-illustration-of-case-and-molly-from-the-novel-neuromancer-with-vibrant-neon-colored-lighting.-case-appears-as-a-lean-intense-look.webp
+  path: /assets/img/posts/2024-11-14-hayal-kirikliginin-elektrikli-ruyalari-neuromancer-ve-dusen-yildiz/kapakk.jpg
 ---
 
 William Gibson’ın 1984 yılında yazdığı _Neuromancer_, siberpunk türünün öncüsü olarak kabul edilir ve bu türü yalnızca edebiyatla sınırlı kalmayıp, geniş bir popüler kültür dalgasına dönüştüren bir eser olarak bilinir. _Neuromancer_, distopik bir gelecekte insanlık ve teknoloji arasındaki çizgiyi bulanıklaştırarak çarpıcı bir dünya sunar. Yazar, yaratıcı kavramlar ve çarpıcı bir evren kurgusuyla okurları siberuzayın derinliklerine sürükler.
