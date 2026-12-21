@@ -14,10 +14,12 @@ timezone: Europe/Istanbul
 
 title: Hakan Korkmaz
 
-tagline: Kişisel Notlar, Hikayeler ve Yazılar
+tagline: Kelebek dönüşümün mümkün olduğunu kanatlarıyla kanıtlar.
 
 description: >-
-  Kişisel blog, denemeler, hikayeler ve notlar.
+  Tabiatı anlamak için, kendini anlamlandırmalısın. Kendini anlamlandırmak için,
+  tabiatı anlamalısın. Çünkü sen ve tabiat, kainatın bir yansıması, aynı evrenin
+  iki farklı yüzüsünüz.
 
 # Fill in the protocol & hostname for your site.
 url: "https://hkannkorkmaz.github.io"
@@ -26,14 +28,15 @@ github:
   username: hkannkorkmaz
 
 twitter:
-  username:
+  username: # X (Twitter) kullanıcı adını @ olmadan buraya yazabilirsin
 
 social:
   name: Hakan Korkmaz
-  email:
+  email: # E-posta adresini buraya yazabilirsin
   fediverse_handle:
   links:
     - https://github.com/hkannkorkmaz
+    # Diğer sosyal medya linklerini buraya ekleyebiliriz
 
 # Site Verification Settings
 webmaster_verifications:
@@ -143,7 +146,7 @@ collections:
     sort_by: order
 
 defaults:
-  - scope:
+- scope:
       path: ""
       type: posts
     values:
@@ -151,11 +154,11 @@ defaults:
       comments: true
       toc: true
       permalink: /posts/:title/
-  - scope:
+- scope:
       path: _drafts
     values:
       comments: false
-  - scope:
+- scope:
       path: ""
       type: tabs
     values:
@@ -175,15 +178,15 @@ compress_html:
     envs: [development]
 
 exclude:
-  - "*.gem"
-  - "*.gemspec"
-  - docs
-  - tools
-  - README.md
-  - LICENSE
-  - purgecss.js
-  - "*.config.js"
-  - "package*.json"
+- "*.gem"
+- "*.gemspec"
+- docs
+- tools
+- README.md
+- LICENSE
+- purgecss.js
+- "*.config.js"
+- "package*.json"
 
 jekyll-archives:
   enabled: [categories, tags]
