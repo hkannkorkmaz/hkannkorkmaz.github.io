@@ -42,6 +42,41 @@
   .content blockquote {
     border-left-color: #d4a359 !important;
   }
+
+  /* 6. Sağ panel 3D kitap vitrini ve süzülme animasyonu */
+  @keyframes bookFloat {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-6px) rotateY(-5deg); }
+  }
+  .sidebar-book-card {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--main-border-color);
+    border-top: 2px solid #d4a359;
+    border-radius: 10px;
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .sidebar-book-card:hover {
+    border-color: rgba(212, 163, 89, 0.55);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .sidebar-book-img {
+    width: 135px;
+    max-width: 75%;
+    height: auto;
+    margin: 0.6rem auto 0.85rem;
+    display: block;
+    filter: drop-shadow(-6px 10px 14px rgba(0, 0, 0, 0.7));
+    animation: bookFloat 4.5s ease-in-out infinite;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+  .sidebar-book-card:hover .sidebar-book-img {
+    animation-play-state: paused;
+    transform: scale(1.06) translateY(-4px);
+    filter: drop-shadow(-8px 14px 18px rgba(212, 163, 89, 0.25));
+  }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -51,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (postList) {
       var banner = document.createElement("div");
       banner.style.cssText = "background: var(--card-bg); border: 1px solid var(--main-border-color); border-left: 4px solid #d4a359; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; line-height: 1.7; font-size: 0.96rem; color: var(--text-color);";
-      banner.textContent = "Tabiatı anlamak için, kendini anlamlandırmalısın. Kendini anlamlandırmak için, tabiatı anlamalısın. Çünkü sen ve tabiat, kainatın bir yansıması, aynı evrenin iki farklı yüzüsünüz. Sen, içinde bulunduğun evrenin bir parçasısın ve kendini anlamak, evrene anlam katmak demektir. O halde, evrene anlam katmak için önce kendini anlamlandırmalısın.";
+      banner.textContent = "Tabiatı anlamak için, kendini anlamlandırmalısın. Kendini anlamlandırmak için, tabiatı anlamalısın. Çünkü sen ve tabiat, kainatın bir yansıması, aynı evrenin iki farklı yüzüsün. Sen, içinde bulunduğun evrenin bir parçasısın ve kendini anlamak, evrene anlam katmak demektir. O halde, evrene anlam katmak için önce kendini anlamlandırmalısın.";
       postList.parentNode.insertBefore(banner, postList);
     }
   }
@@ -71,6 +106,18 @@ document.addEventListener("DOMContentLoaded", function() {
         }
       });
     }
+  }
+  var panel = document.getElementById("panel-wrapper");
+  if (panel && path.indexOf("/kitabim") === -1) {
+    var bookBox = document.createElement("section");
+    bookBox.className = "sidebar-book-card";
+    bookBox.innerHTML = '<div style="font-size:0.75rem; letter-spacing:1.2px; text-transform:uppercase; color:#d4a359; font-weight:600;">Yayımlanmış Eserim</div>' +
+      '<a href="/kitabim/" style="text-decoration:none; color:inherit; display:block;">' +
+        '<img src="/assets/img/kitabim/kitap-3d.png" alt="Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık" class="sidebar-book-img">' +
+        '<div style="font-size:0.88rem; font-weight:600; color:var(--heading-color); line-height:1.4; margin-bottom:0.65rem;">Sonsuz Bir Delilik Çemberinde Yitik Yalnızlık</div>' +
+        '<span style="display:inline-block; font-size:0.78rem; color:#d4a359; border:1px solid rgba(212,163,89,0.5); padding:0.3rem 0.85rem; border-radius:6px;">Eseri İncele →</span>' +
+      '</a>';
+    panel.appendChild(bookBox);
   }
 });
 </script>
