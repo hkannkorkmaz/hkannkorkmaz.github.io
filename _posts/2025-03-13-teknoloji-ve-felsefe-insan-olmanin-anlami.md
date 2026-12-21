@@ -5,7 +5,7 @@ categories:
   - "dusunce-yazilari"
   - "felsefe"
 image:
-  path: /assets/img/posts/2025-03-13-teknoloji-ve-felsefe-insan-olmanin-anlami/dallc2b7e-2025-03-13-02.12.25-a-surreal-digital-painting-of-a-humanoid-figure-standing-at-the-edge-of-a-futuristic-city-half-of-its-body-composed-of-intricate-machinery-and-circui.webp
+  path: /assets/img/posts/2025-03-13-teknoloji-ve-felsefe-insan-olmanin-anlami/kapak.jpg
 ---
 
 İnsan... Düşünen, sorgulayan, arzulayan ve daima eksik kalan varlık. Kendi varoluşunu bilinciyle kavrayan tek canlı olarak, kendisini diğerlerinden ayıran çizginin farkında olan ve fakat bu çizginin nerede başlayıp nerede bittiğini sürekli sorgulayan zavallı bir mahkûm. Peki, bu çizginin ötesinde artık sadece insan yapımı zihinler, algoritmalar ve makine aklı varsa? O vakit, insan olmak ne demektir?
