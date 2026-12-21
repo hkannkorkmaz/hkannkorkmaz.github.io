@@ -1,0 +1,39 @@
+<style>
+  /* 1. Sol alt sosyal medya ikonlarına marka renkleri */
+  .sidebar-bottom a[aria-label="instagram"] i  { color: #E4405F !important; }
+  .sidebar-bottom a[aria-label="twitter"] i    { color: #FFFFFF !important; }
+  .sidebar-bottom a[aria-label="linkedin"] i   { color: #0A66C2 !important; }
+  .sidebar-bottom a[aria-label="github"] i     { color: #F0F6FC !important; }
+  .sidebar-bottom a[aria-label="email"] i      { color: #EA4335 !important; }
+  .sidebar-bottom a[aria-label="kitapyurdu"] i { color: #F37021 !important; }
+  .sidebar-bottom a[aria-label="1000kitap"] i  { color: #EAB308 !important; }
+
+  /* 2. Profil fotoğrafına zarif altın çerçeve */
+  #avatar {
+    border: 2px solid rgba(212, 163, 89, 0.5) !important;
+    box-shadow: 0 0 18px rgba(212, 163, 89, 0.15);
+  }
+
+  /* 3. Kart boyutunu bozmadan sadece ince kenarlık parıltısı */
+  #post-list .card-wrapper {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  #post-list .card-wrapper:hover {
+    border-color: rgba(212, 163, 89, 0.45) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+  #post-list .card-wrapper:hover .card-title {
+    color: #d4a359 !important;
+  }
+
+  /* 4. Sağ paneldeki etiketlere zarif vurgu */
+  #panel-wrapper .post-tag:hover {
+    border-color: #d4a359 !important;
+    color: #d4a359 !important;
+  }
+
+  /* 5. Yazı içi alıntı kutularına altın çizgi */
+  .content blockquote {
+    border-left-color: #d4a359 !important;
+  }
+</style>
