@@ -39,8 +39,8 @@
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  // 1. Ana sayfa giriş sözü
-  if (window.location.pathname === "/" || window.location.pathname === "/index.html") {
+  var path = window.location.pathname;
+  if (path === "/" || path === "/index.html") {
     var postList = document.getElementById("post-list");
     if (postList) {
       var banner = document.createElement("div");
@@ -49,20 +49,17 @@ document.addEventListener("DOMContentLoaded", function() {
       postList.parentNode.insertBefore(banner, postList);
     }
   }
-
-  // 2. Yazı sayfalarının altına otomatik telif kutusu ve kopyalamaya kaynak ekleme
-  if (window.location.pathname.indexOf("/posts/") !== -1) {
+  if (path.indexOf("/posts/") !== -1) {
     var content = document.querySelector(".content");
     if (content) {
       var licenseBox = document.createElement("div");
       licenseBox.style.cssText = "margin-top: 2.5rem; padding: 1rem 1.25rem; background: var(--card-bg); border: 1px solid var(--main-border-color); border-left: 3px solid #d4a359; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted-color); line-height: 1.6;";
       licenseBox.innerHTML = '<strong>Telif ve Kullanım Koşulu:</strong> Bu yazı <strong>Hakan Korkmaz</strong> tarafından kaleme alınmış olup <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.tr" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> lisansı ile korunmaktadır. Yazar adı ve kaynak bağlantısı (<a href="' + window.location.href + '">' + window.location.href + '</a>) açıkça belirtilmeden alıntılanamaz, çoğaltılamaz ve kendi eseri gibi sunulamaz.';
       content.appendChild(licenseBox);
-
       content.addEventListener("copy", function(e) {
         var selection = window.getSelection().toString();
         if (selection.length > 40) {
-          var credit = "\n\n— Kaynak: Hakan Korkmaz (" + window.location.href + ") | CC BY-NC-ND 4.0";
+          var credit = String.fromCharCode(10, 10) + "— Kaynak: Hakan Korkmaz (" + window.location.href + ") | CC BY-NC-ND 4.0";
           e.clipboardData.setData("text/plain", selection + credit);
           e.preventDefault();
         }
