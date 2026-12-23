@@ -99,9 +99,9 @@ actions:
     static_url: false
 
 comments:
-  provider:
+  provider: disqus
   disqus:
-    shortname:
+    shortname: blog
   utterances:
     repo:
     issue_term:

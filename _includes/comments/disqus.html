@@ -1,0 +1,105 @@
+<div id="post-feedback-box" style="margin: 2rem 0 1rem; padding: 1.5rem; border-radius: 10px; background: var(--card-bg, #1e1e22); border: 1px solid var(--border-color, #2c2d30); text-align: center;">
+  
+  <!-- 5 YILDIZLI DEĞERLENDİRME -->
+  <div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--heading-color, #e0e0e0);">
+    Bu yazıyı nasıl buldunuz?
+  </div>
+  <div id="stars-container" style="font-size: 1.9rem; cursor: pointer; letter-spacing: 6px; user-select: none; line-height: 1.2;">
+    <span data-val="1">★</span>
+    <span data-val="2">★</span>
+    <span data-val="3">★</span>
+    <span data-val="4">★</span>
+    <span data-val="5">★</span>
+  </div>
+  <div id="rating-info" style="font-size: 0.85rem; margin-top: 0.4rem; color: var(--text-muted-color, #868686);">
+    Değerlendirmek için yıldızlara tıklayın
+  </div>
+
+  <!-- AYIRICI ÇİZGİ -->
+  <hr style="border: 0; border-top: 1px solid var(--border-color, #2c2d30); margin: 1.25rem auto; max-width: 80%;">
+
+  <!-- TEK TIKLA E-POSTA İLE YORUM GÖNDERME -->
+  <div style="font-size: 0.9rem; color: var(--text-color, #cccccc); margin-bottom: 0.8rem;">
+    Yazı hakkındaki düşüncelerinizi veya yorumlarınızı paylaşmak ister misiniz?
+  </div>
+  <a href="mailto:korkmazhakan2@hotmail.com?subject={{ page.title | uri_escape }}%20-%20Yaz%C4%B1%20Yorumu&body=Merhaba%20Hakan%2C%0A%0A%22{{ page.title | uri_escape }}%22%20ba%C5%9Fl%C4%B1kl%C4%B1%20yaz%C4%B1n%C4%B1z%20(%20{{ page.url | absolute_url | uri_escape }}%20)%20hakk%C4%B1ndaki%20d%C3%BC%C5%9F%C3%BCncelerim%3A%0A%0A"
+     style="display: inline-block; padding: 0.55rem 1.2rem; border-radius: 6px; background-color: #d97706; color: #ffffff; font-size: 0.88rem; font-weight: 500; text-decoration: none; transition: opacity 0.2s;"
+     onmouseover="this.style.opacity='0.88'"
+     onmouseout="this.style.opacity='1'">
+    ✉️ E-posta ile Yorum Gönder
+  </a>
+</div>
+
+<script>
+(function() {
+  const slug = "{{ page.url | slugify }}";
+  const storageKey = "rated_" + slug;
+  const namespace = "hkannkorkmaz_blog";
+  const stars = document.querySelectorAll("#stars-container span");
+  const info = document.getElementById("rating-info");
+  let hasVoted = localStorage.getItem(storageKey);
+
+  function paintStars(rating) {
+    stars.forEach(s => {
+      const val = parseInt(s.getAttribute("data-val"));
+      s.style.color = val <= rating ? "#f59e0b" : "#4b5563";
+    });
+  }
+
+  async function loadRatings() {
+    try {
+      const [sumRes, countRes] = await Promise.all([
+        fetch(`https://api.counterapi.dev/v1/${namespace}/${slug}_sum`),
+        fetch(`https://api.counterapi.dev/v1/${namespace}/${slug}_count`)
+      ]);
+      const sumData = sumRes.ok ? await sumRes.json() : { count: 0 };
+      const countData = countRes.ok ? await countRes.json() : { count: 0 };
+      
+      const total = countData.count || 0;
+      const sum = sumData.count || 0;
+      const avg = total > 0 ? (sum / total).toFixed(1) : 0;
+
+      if (total > 0) {
+        paintStars(Math.round(avg));
+        info.innerText = `Ortalama: ${avg} / 5 (${total} oy)` + (hasVoted ? " — Oyunuz kaydedildi" : "");
+      } else {
+        paintStars(0);
+      }
+    } catch (e) {
+      paintStars(0);
+    }
+  }
+
+  stars.forEach(star => {
+    star.addEventListener("mouseenter", () => {
+      if (!hasVoted) paintStars(parseInt(star.getAttribute("data-val")));
+    });
+    star.addEventListener("mouseleave", () => {
+      if (!hasVoted) loadRatings();
+    });
+    star.addEventListener("click", async () => {
+      if (hasVoted) {
+        info.innerText = "Bu yazı için zaten oy kullandınız.";
+        return;
+      }
+      const val = parseInt(star.getAttribute("data-val"));
+      hasVoted = val;
+      localStorage.setItem(storageKey, val);
+      paintStars(val);
+      info.innerText = "Oyunuz kaydediliyor...";
+
+      try {
+        await Promise.all([
+          fetch(`https://api.counterapi.dev/v1/${namespace}/${slug}_sum/up?count=${val}`),
+          fetch(`https://api.counterapi.dev/v1/${namespace}/${slug}_count/up`)
+        ]);
+        loadRatings();
+      } catch (e) {
+        info.innerText = "Oyunuz kaydedildi!";
+      }
+    });
+  });
+
+  loadRatings();
+})();
+</script>
