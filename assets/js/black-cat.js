@@ -81,7 +81,6 @@
   let targetX = homeX;
   let targetY = homeY;
 
-  // Varsayılan: Takip kapalı, kendi köşesinde uyur
   let followMode = false;
   let state = "sleep"; // sleep, alert, walk, sit, returning
   let idleTimer = null;
@@ -114,9 +113,19 @@
     }, 6000);
   }
 
-  // Sadece followMode açıksa fareyi takip eder
   document.addEventListener("mousemove", (e) => {
     if (!followMode) return;
+
+    // İmleç kedinin merkezine 85px'den fazla yaklaştıysa kedi kaçmaz, olduğu yerde durur
+    const catCenterX = posX + 28;
+    const catCenterY = posY + 28;
+    const cursorDistToCat = Math.hypot(e.clientX - catCenterX, e.clientY - catCenterY);
+
+    if (cursorDistToCat < 85) {
+      targetX = posX;
+      targetY = posY;
+      return;
+    }
 
     if (state === "sleep") {
       state = "alert";
@@ -137,7 +146,6 @@
     setTimeout(() => (cat.style.transform = "scale(1)"), 180);
 
     if (!followMode) {
-      // Uyan ve takip et modunu aç
       followMode = true;
       state = "sit";
       showOpenEyes();
@@ -147,7 +155,6 @@
       }, 900);
       resetIdleTimer();
     } else {
-      // Takibi bırak, kendi köşesine dön ve uyu
       followMode = false;
       clearTimeout(idleTimer);
       state = "returning";
@@ -158,7 +165,6 @@
     }
   });
 
-  // Pencere boyutu değişirse ev koordinatını güncelle
   window.addEventListener("resize", () => {
     if (!followMode && (state === "sleep" || state === "returning")) {
       targetX = window.innerWidth - 100;
@@ -166,7 +172,6 @@
     }
   });
 
-  // Animasyon döngüsü
   function animate() {
     tick += 0.08;
     const dx = targetX - posX;
@@ -174,6 +179,7 @@
     const dist = Math.hypot(dx, dy);
 
     if (dist > 6 && (state === "walk" || state === "sit" || state === "alert" || state === "returning")) {
+      if (state !== "returning") state = "walk";
       posX += dx * 0.045;
       posY += dy * 0.045;
 
@@ -181,7 +187,6 @@
       const bounce = Math.sin(tick * 2.5) * 3;
       svg.style.transform = `scaleX(${flip}) translateY(${bounce}px)`;
     } else if (state === "returning") {
-      // Eve vardı, kıvrılıp uyu
       state = "sleep";
       showSleepEyes();
       setEmote("zZz");
@@ -191,13 +196,11 @@
       svg.style.transform = svg.style.transform.replace(/translateY\([^)]+\)/, "translateY(0px)");
     }
 
-    // Kuyruk sallanma animasyonu
     const wag = Math.sin(tick * (state === "sleep" ? 0.6 : 1.5)) * (state === "sleep" ? 4 : 10);
     const tailPath = `M 28 74 Q ${8 + wag} 65 ${14 - wag * 0.5} 44 Q ${18 + wag * 0.5} 32 25 38`;
     tail.setAttribute("d", tailPath);
     tailOutline.setAttribute("d", tailPath);
 
-    // Uyku zZz süzülme efekti
     if (state === "sleep") {
       emote.style.transform = `translateY(${Math.sin(tick * 0.8) * 3}px)`;
     } else {
