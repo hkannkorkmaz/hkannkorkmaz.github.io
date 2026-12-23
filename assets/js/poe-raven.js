@@ -25,6 +25,14 @@
         85% { opacity: 0.35; }
         100% { opacity: 0; transform: translate(10px, 180px) rotate(-25deg) scale(0.85); }
       }
+      @keyframes flapFront {
+        0%, 100% { transform: rotate(-28deg) scaleY(1); }
+        50% { transform: rotate(22deg) scaleY(0.55); }
+      }
+      @keyframes flapBack {
+        0%, 100% { transform: rotate(-16deg) scaleY(0.9); }
+        50% { transform: rotate(18deg) scaleY(0.45); }
+      }
       .raven-feather {
         position: fixed;
         width: 13px;
@@ -35,7 +43,7 @@
       }
       #poe-cage-wrap {
         position: absolute;
-        top: 6px;
+        top: -12px;
         right: 10px;
         width: 98px;
         height: 128px;
@@ -80,43 +88,68 @@
         cursor: pointer;
         user-select: none;
         pointer-events: auto;
-        transition: left 1.8s cubic-bezier(0.25, 0.8, 0.25, 1),
-                    top 1.8s cubic-bezier(0.25, 0.8, 0.25, 1),
-                    opacity 0.3s ease;
         filter: drop-shadow(0 6px 12px rgba(0,0,0,0.65));
+      }
+      /* Uçuş ve konma pozları geçişi */
+      #poe-title-raven .actor-flying { display: none; }
+      #poe-title-raven .actor-perched { display: block; }
+      #poe-title-raven.is-flying .actor-flying { display: block; }
+      #poe-title-raven.is-flying .actor-perched { display: none; }
+      #poe-title-raven.is-flying .wing-front {
+        transform-origin: 58px 66px;
+        animation: flapFront 0.36s ease-in-out infinite;
+      }
+      #poe-title-raven.is-flying .wing-back {
+        transform-origin: 62px 62px;
+        animation: flapBack 0.36s ease-in-out infinite;
       }
     `;
     document.head.appendChild(style);
 
-    // Gerçekçi kuzgun silüeti SVG'si (Kafes ve başlık için ortak)
-    const ravenBodySVG = `
-      <!-- Yelpaze Kuyruk Tüyleri -->
+    // Tünemiş kuzgun SVG'si
+    const ravenPerchedSVG = `
       <path d="M 41 92 L 16 122 L 24 123 L 19 131 L 31 122 L 28 130 L 44 102 Z"
             fill="#0a0a0d" stroke="#3f3f46" stroke-width="1" stroke-linejoin="round"/>
-      <!-- Geniş Gövde ve Göğüs -->
       <path d="M 38 92 C 34 68, 46 50, 62 49 C 72 49, 75 64, 70 80 C 65 95, 50 101, 38 92 Z"
             fill="#0b0b0e" stroke="#52525b" stroke-width="1.2"/>
-      <!-- Katmanlı Kanat -->
       <path d="M 44 62 C 56 58, 66 68, 62 84 C 55 94, 42 100, 31 106 C 34 88, 37 72, 44 62 Z"
             fill="#141418" stroke="#52525b" stroke-width="1.1" stroke-linejoin="round"/>
       <path d="M 42 74 Q 53 73 59 81 M 39 83 Q 50 82 54 89 M 36 92 Q 46 91 49 97"
             stroke="#3f3f46" stroke-width="0.9" fill="none"/>
-      <!-- Kabarık Boyun Tüyleri & Kafa -->
       <g class="raven-head" style="transform-origin: 62px 52px; transition: transform 0.4s ease;">
         <path d="M 50 56 C 48 41, 58 32, 70 35 C 77 37, 79 44, 74 51 L 68 58 L 62 54 L 56 59 Z"
               fill="#09090c" stroke="#52525b" stroke-width="1.2" stroke-linejoin="round"/>
-        <!-- Ağır, Kıvrık Kuzgun Gagası -->
         <path d="M 74 40 C 83 39, 92 43, 97 50 C 89 50, 81 49, 73 48 Z"
               fill="#18181b" stroke="#71717a" stroke-width="1" stroke-linejoin="round"/>
         <path d="M 73 48 L 91 50 L 72 52 Z"
               fill="#09090b" stroke="#52525b" stroke-width="0.9"/>
-        <!-- Kısık Kırmızı Göz -->
         <path d="M 65 42 Q 69 40 72 43 Q 69 46 65 42 Z" fill="#ef4444" class="raven-crimson-eye"/>
         <circle cx="68.5" cy="42.8" r="1.1" fill="#1a0404"/>
       </g>
-      <!-- Pençeler -->
       <path d="M 51 98 L 49 106 M 46 105 Q 49 103 52 105 M 60 96 L 59 106 M 56 105 Q 59 103 62 105"
             stroke="#71717a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    `;
+
+    // Kanat çırpan uçuş kuzgunu SVG'si
+    const ravenFlyingSVG = `
+      <!-- Arka Kanat -->
+      <path class="wing-back" d="M 62 62 Q 44 26 22 40 Q 40 54 58 66 Z"
+            fill="#09090b" stroke="#3f3f46" stroke-width="1.1"/>
+      <!-- Yelpaze Kuyruk -->
+      <polygon points="44,74 12,86 20,92 14,98 27,96 23,103 48,82"
+               fill="#0a0a0d" stroke="#52525b" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Uçan Gövde -->
+      <path d="M 42 74 C 54 62, 74 58, 88 64 C 82 76, 60 82, 42 74 Z"
+            fill="#0b0b0e" stroke="#52525b" stroke-width="1.2"/>
+      <!-- Kafa & Gaga -->
+      <path d="M 80 62 C 85 52, 97 51, 102 59 C 98 65, 90 67, 83 66 Z"
+            fill="#09090c" stroke="#52525b" stroke-width="1.1"/>
+      <path d="M 100 56 C 110 56, 117 59, 121 64 C 114 64, 107 63, 99 62 Z"
+            fill="#18181b" stroke="#71717a" stroke-width="1"/>
+      <circle cx="94" cy="58.5" r="2.1" fill="#ef4444" class="raven-crimson-eye"/>
+      <!-- Ön Ana Kanat -->
+      <path class="wing-front" d="M 58 66 Q 48 16 20 26 Q 36 50 52 72 Z"
+            fill="#141418" stroke="#71717a" stroke-width="1.2" stroke-linejoin="round"/>
     `;
 
     // 1. Ferforje Kafes
@@ -134,11 +167,9 @@
           </linearGradient>
         </defs>
 
-        <!-- Üst Halka -->
         <circle cx="60" cy="7" r="4.5" fill="none" stroke="#52525b" stroke-width="2"/>
         <path d="M 55 12 L 60 5 L 65 12 Z" fill="#3f3f46"/>
 
-        <!-- Arka Çubuklar -->
         <g stroke="#27272a" stroke-width="1.4" fill="none">
           <path d="M 24 54 C 24 22, 96 22, 96 54"/>
           <line x1="36" y1="28" x2="36" y2="136"/>
@@ -146,27 +177,22 @@
           <line x1="84" y1="28" x2="84" y2="136"/>
         </g>
 
-        <!-- Tünek -->
         <line x1="22" y1="104" x2="98" y2="104" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
 
-        <!-- Kafes Tabanına Düşen Kırmızı Kurdele -->
         <g id="poe-ribbon-fallen">
           <path d="M 34 134 C 44 127, 56 138, 68 131 C 78 126, 86 134, 91 133 L 87 137 L 92 139 C 82 140, 72 133, 62 138 C 50 142, 40 135, 31 138 L 35 135 Z"
                 fill="url(#ribbonGrad)" stroke="#450a0a" stroke-width="0.6"/>
         </g>
 
-        <!-- Kafesteki Kuzgun -->
         <g id="poe-perched-raven" style="transition: opacity 0.25s ease;">
-          ${ravenBodySVG}
+          ${ravenPerchedSVG}
         </g>
 
-        <!-- Gagadaki Kırmızı İpek Kurdele -->
         <g id="poe-ribbon-beak">
           <path d="M 82 49 C 89 62, 75 76, 84 92 C 88 100, 81 108, 78 114 L 82 110 L 85 115 C 88 107, 94 98, 89 89 C 81 74, 95 61, 85 49 Z"
                 fill="url(#ribbonGrad)" stroke="#450a0a" stroke-width="0.6"/>
         </g>
 
-        <!-- Kafes Ön Çerçevesi -->
         <g stroke="#52525b" stroke-width="1.8" fill="none">
           <path d="M 20 54 C 20 14, 100 14, 100 54"/>
           <path d="M 32 54 C 32 20, 88 20, 88 54" stroke-width="1.2" stroke="#3f3f46"/>
@@ -180,7 +206,6 @@
           <line x1="100" y1="54" x2="100" y2="138" stroke-width="2.2"/>
         </g>
 
-        <!-- Menteşeli Açılır Kapak -->
         <g id="poe-cage-door" stroke="#71717a" stroke-width="1.5" fill="rgba(15,15,18,0.12)">
           <rect x="40" y="58" width="40" height="76" rx="2"/>
           <line x1="50" y1="58" x2="50" y2="134" stroke="#52525b" stroke-width="1.2"/>
@@ -189,7 +214,6 @@
           <circle cx="78" cy="96" r="2.5" fill="#71717a"/>
         </g>
 
-        <!-- Alt Kaide -->
         <path d="M 15 138 L 105 138 L 101 146 L 19 146 Z" fill="#18181b" stroke="#52525b" stroke-width="1.6"/>
         <path d="M 24 146 L 21 151 M 96 146 L 99 151" stroke="#52525b" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -197,15 +221,21 @@
 
     profileWrapper.appendChild(cageWrap);
 
-    // 2. Yazı Başlığına Konan Kuzgun Aktörü
+    // 2. Hareket Eden Kuzgun Aktörü (Tünemiş + Uçan katmanlı)
     const titleRaven = document.createElement("div");
     titleRaven.id = "poe-title-raven";
     titleRaven.title = "Kafesine geri göndermek için tıkla";
-    titleRaven.innerHTML = `<svg viewBox="0 0 115 140" width="82" height="82" style="overflow: visible;">${ravenBodySVG}</svg>`;
+    titleRaven.innerHTML = `
+      <svg id="actor-svg" viewBox="0 0 120 140" width="82" height="82" style="overflow: visible;">
+        <g class="actor-perched">${ravenPerchedSVG}</g>
+        <g class="actor-flying">${ravenFlyingSVG}</g>
+      </svg>
+    `;
     document.body.appendChild(titleRaven);
 
+    const actorSvg = document.getElementById("actor-svg");
     const cagedHead = cageWrap.querySelector(".raven-head");
-    let state = "caged"; // caged | moving | perched_on_title
+    let state = "caged";
     let featherInterval = null;
 
     function getCageCoords() {
@@ -213,18 +243,31 @@
       return { x: r.left + 8, y: r.top + 22 };
     }
 
-    function getHeadingCoords() {
-      const h1 = document.querySelector("article h1, main h1, h1");
-      if (h1) {
-        const r = h1.getBoundingClientRect();
+    // Yazı sayfasında başlığın üstüne, ana sayfada ilk kartın üst kenarına konar
+    function getLandingCoords() {
+      // Yazı sayfası kontrolü (<h1>)
+      const articleTitle = document.querySelector("article h1, header h1");
+      if (articleTitle) {
+        const r = articleTitle.getBoundingClientRect();
         if (r.top > 10 && r.top < window.innerHeight - 100) {
           return {
-            x: Math.min(window.innerWidth - 120, r.right - 56),
-            y: Math.max(18, r.top - 58)
+            x: Math.min(window.innerWidth - 110, r.left + Math.min(r.width, 520) - 24),
+            y: Math.max(12, r.top - 64)
           };
         }
       }
-      return { x: window.innerWidth * 0.62, y: 92 };
+
+      // Ana sayfa kontrolü (İlk yazı kartı)
+      const firstCard = document.querySelector("#post-list article.card-wrapper, article.card-wrapper");
+      if (firstCard) {
+        const r = firstCard.getBoundingClientRect();
+        return {
+          x: Math.min(window.innerWidth - 110, r.left + 32),
+          y: Math.max(12, r.top - 66)
+        };
+      }
+
+      return { x: window.innerWidth * 0.52, y: 80 };
     }
 
     function dropFeather() {
@@ -251,9 +294,11 @@
 
       setTimeout(() => {
         const start = getCageCoords();
-        const target = getHeadingCoords();
+        const target = getLandingCoords();
 
         cageWrap.classList.add("raven-away");
+        titleRaven.classList.add("is-flying");
+        actorSvg.style.transform = "scaleX(1)";
         titleRaven.style.transition = "none";
         titleRaven.style.left = `${start.x}px`;
         titleRaven.style.top = `${start.y}px`;
@@ -261,17 +306,18 @@
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            titleRaven.style.transition = "left 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), top 1.8s cubic-bezier(0.25, 0.8, 0.25, 1)";
+            titleRaven.style.transition = "left 1.9s cubic-bezier(0.25, 0.8, 0.25, 1), top 1.9s cubic-bezier(0.25, 0.8, 0.25, 1)";
             titleRaven.style.left = `${target.x}px`;
             titleRaven.style.top = `${target.y}px`;
           });
         });
 
         setTimeout(() => {
+          titleRaven.classList.remove("is-flying");
           state = "perched_on_title";
           dropFeather();
           featherInterval = setInterval(dropFeather, 3800);
-        }, 1850);
+        }, 1950);
       }, 400);
     }
 
@@ -283,16 +329,20 @@
       cageWrap.classList.add("door-open");
 
       const home = getCageCoords();
-      titleRaven.style.transition = "left 1.7s cubic-bezier(0.25, 0.8, 0.25, 1), top 1.7s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      titleRaven.classList.add("is-flying");
+      actorSvg.style.transform = "scaleX(-1)";
+      titleRaven.style.transition = "left 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), top 1.8s cubic-bezier(0.25, 0.8, 0.25, 1)";
       titleRaven.style.left = `${home.x}px`;
       titleRaven.style.top = `${home.y}px`;
 
       setTimeout(() => {
+        titleRaven.classList.remove("is-flying");
+        actorSvg.style.transform = "scaleX(1)";
         titleRaven.style.display = "none";
         cageWrap.classList.remove("raven-away");
         state = "caged";
         setTimeout(() => cageWrap.classList.remove("door-open"), 350);
-      }, 1750);
+      }, 1850);
     }
 
     cageWrap.addEventListener("click", (e) => {
@@ -308,14 +358,13 @@
 
     window.addEventListener("scroll", () => {
       if (state === "perched_on_title") {
-        const pos = getHeadingCoords();
+        const pos = getLandingCoords();
         titleRaven.style.transition = "none";
         titleRaven.style.left = `${pos.x}px`;
         titleRaven.style.top = `${pos.y}px`;
       }
     });
 
-    // Kafesteyken ara sıra kafasını hafifçe eğer
     setInterval(() => {
       if (state === "caged" && cagedHead) {
         const tilt = [-8, 0, 6, -3, 0][Math.floor(Math.random() * 5)];
