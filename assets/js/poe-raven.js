@@ -11,54 +11,59 @@
 
     const useFixedFallback = !profileWrapper;
 
-    const style = document.createElement("style");
-    style.id = "poe-raven-style";
-    style.textContent = `
-      @keyframes ribbonSway {
-        0%, 100% { transform: rotate(-2.5deg); }
-        50% { transform: rotate(3.5deg); }
-      }
-      @keyframes eyePulse {
-        0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2.5px #ef4444); }
-        50% { opacity: 1; filter: drop-shadow(0 0 6px #ff2a2a); }
-      }
-      @keyframes cageFeatherFall {
-        0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.9); }
-        18% { opacity: 0.78; }
-        55% { transform: translate(-14px, 72px) rotate(36deg) scale(1); }
-        88% { opacity: 0.3; }
-        100% { opacity: 0; transform: translate(8px, 145px) rotate(-24deg) scale(0.8); }
-      }
-      .cage-feather {
-        position: absolute;
-        width: 11px;
-        height: 18px;
-        pointer-events: none;
-        z-index: 30;
-        animation: cageFeatherFall 3.2s ease-in-out forwards;
-      }
-      #poe-cage-wrap {
-        position: ${useFixedFallback ? "fixed" : "absolute"};
-        top: ${useFixedFallback ? "28px" : "-12px"};
-        ${useFixedFallback ? "left: 165px;" : "right: 10px;"}
-        width: 98px;
-        height: 128px;
-        z-index: 9996;
-        user-select: none;
-        pointer-events: none;
-      }
-      #poe-ribbon-beak {
-        transform-origin: 83px 51px;
-        animation: ribbonSway 3.4s ease-in-out infinite;
-      }
-      .raven-crimson-eye {
-        animation: eyePulse 2.8s infinite ease-in-out;
-      }
-    `;
+    // Stilleri ekle
     if (!document.getElementById("poe-raven-style")) {
+      const style = document.createElement("style");
+      style.id = "poe-raven-style";
+      style.textContent = `
+        @keyframes ribbonSway {
+          0%, 100% { transform: rotate(-2.5deg); }
+          50% { transform: rotate(3.5deg); }
+        }
+        @keyframes eyePulse {
+          0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2.5px #ef4444); }
+          50% { opacity: 1; filter: drop-shadow(0 0 6px #ff2a2a); }
+        }
+        #poe-cage-wrap {
+          position: ${useFixedFallback ? "fixed" : "absolute"};
+          top: ${useFixedFallback ? "28px" : "-12px"};
+          ${useFixedFallback ? "left: 165px;" : "right: 10px;"}
+          width: 98px;
+          height: 128px;
+          z-index: 9996;
+          user-select: none;
+          pointer-events: none;
+        }
+        #poe-ribbon-beak {
+          transform-origin: 83px 51px;
+          animation: ribbonSway 3.4s ease-in-out infinite;
+        }
+        .raven-crimson-eye {
+          animation: eyePulse 2.8s infinite ease-in-out;
+        }
+        #poe-feather-layer {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          pointer-events: none;
+          z-index: 20;
+        }
+        .poe-piling-feather {
+          position: absolute;
+          width: 12px;
+          height: 20px;
+          pointer-events: none;
+          opacity: 0;
+          transform-origin: center center;
+          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+        }
+      `;
       document.head.appendChild(style);
     }
 
+    // Kafes & Kuzgun elemanı
     const cageWrap = document.createElement("div");
     cageWrap.id = "poe-cage-wrap";
 
@@ -144,23 +149,109 @@
       document.body.appendChild(cageWrap);
     }
 
-    const cagedHead = cageWrap.querySelector(".raven-head");
+    // Tüylerin düşeceği ve sosyal medya ikonlarının üstünde birikeceği katman
+    const hostEl = sidebar || document.body;
+    const featherLayer = document.createElement("div");
+    featherLayer.id = "poe-feather-layer";
+    if (!sidebar) {
+      featherLayer.style.position = "fixed";
+      featherLayer.style.width = "260px";
+    }
+    hostEl.appendChild(featherLayer);
 
-    function dropFeather() {
-      const feather = document.createElement("div");
-      feather.className = "cage-feather";
-      feather.style.left = `${28 + Math.random() * 34}px`;
-      feather.style.top = `${56 + Math.random() * 14}px`;
-      feather.innerHTML = `
-        <svg viewBox="0 0 20 30" width="11" height="18">
-          <path d="M10 1 C4 7, 2 16, 7 25 L10 29 L11 24 C17 17, 16 7, 10 1 Z" fill="#18181b" stroke="#3f3f46" stroke-width="0.6"/>
-          <path d="M10 4 L10 28" stroke="#52525b" stroke-width="0.7"/>
-        </svg>
-      `;
-      cageWrap.appendChild(feather);
-      setTimeout(() => feather.remove(), 3300);
+    const cagedHead = cageWrap.querySelector(".raven-head");
+    const MAX_FEATHERS = 10;
+    let piledFeathers = [];
+    let isClearing = false;
+
+    function getDropMetrics() {
+      const hostRect = featherLayer.getBoundingClientRect();
+      const cageRect = cageWrap.getBoundingClientRect();
+
+      const startX = cageRect.left - hostRect.left + 28 + Math.random() * 34;
+      const startY = cageRect.top - hostRect.top + 64 + Math.random() * 14;
+
+      // Sosyal medya ikonlarının (.sidebar-bottom) hemen üstüne hizala
+      const bottomBar = hostEl.querySelector(".sidebar-bottom");
+      let landY = hostRect.height - 92;
+      if (bottomBar) {
+        const bottomRect = bottomBar.getBoundingClientRect();
+        if (bottomRect.top > hostRect.top + 160) {
+          landY = bottomRect.top - hostRect.top - 22;
+        }
+      }
+
+      // İkonların üstünde genişçe yayılıp birikmesi için X aralığı
+      const minX = 18;
+      const maxX = Math.max(minX + 60, hostRect.width - 36);
+      const endX = minX + Math.random() * (maxX - minX);
+      const endY = landY + (Math.random() * 10 - 5);
+
+      return { startX, startY, endX, endY };
     }
 
+    function clearPile() {
+      if (isClearing || piledFeathers.length === 0) return;
+      isClearing = true;
+      const snapshot = piledFeathers.slice();
+      piledFeathers = [];
+
+      // Yumuşakça silinerek temizlensin
+      snapshot.forEach((el, idx) => {
+        setTimeout(() => {
+          el.style.transition = "opacity 0.9s ease";
+          el.style.opacity = "0";
+        }, idx * 70);
+      });
+
+      setTimeout(() => {
+        snapshot.forEach((el) => el.remove());
+        isClearing = false;
+      }, snapshot.length * 70 + 1000);
+    }
+
+    function dropFeather() {
+      if (isClearing) return;
+
+      const { startX, startY, endX, endY } = getDropMetrics();
+      const feather = document.createElement("div");
+      feather.className = "poe-piling-feather";
+      feather.style.left = `${startX}px`;
+      feather.style.top = `${startY}px`;
+      feather.innerHTML = `
+        <svg viewBox="0 0 20 30" width="12" height="20">
+          <path d="M10 1 C4 7, 2 16, 7 25 L10 29 L11 24 C17 17, 16 7, 10 1 Z"
+                fill="#18181b" stroke="#52525b" stroke-width="0.65"/>
+          <path d="M10 4 L10 28" stroke="#71717a" stroke-width="0.65"/>
+        </svg>
+      `;
+
+      const startRot = Math.round(Math.random() * 60 - 30);
+      const endRot = Math.round(Math.random() * 130 - 65);
+      const duration = 3.4 + Math.random() * 1.2;
+
+      feather.style.transform = `translate(0px, 0px) rotate(${startRot}deg)`;
+      featherLayer.appendChild(feather);
+      piledFeathers.push(feather);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          feather.style.transition = `
+            transform ${duration}s cubic-bezier(0.28, 0.55, 0.45, 1),
+            opacity 0.5s ease
+          `;
+          feather.style.opacity = "0.82";
+          feather.style.transform = `translate(${endX - startX}px, ${endY - startY}px) rotate(${endRot}deg)`;
+        });
+      });
+
+      // Maksimum sayıya ulaşınca biraz beklet, sonra yumuşakça temizle
+      if (piledFeathers.length >= MAX_FEATHERS) {
+        setTimeout(clearPile, duration * 1000 + 2800);
+      }
+    }
+
+    // Ara sıra kafasını eğer
     setInterval(() => {
       if (cagedHead) {
         const tilt = [-8, 0, 6, -4, 0][Math.floor(Math.random() * 5)];
@@ -168,12 +259,12 @@
       }
     }, 3400);
 
-    setTimeout(dropFeather, 600);
-    setInterval(dropFeather, 1600);
+    // Düzenli akış
+    setTimeout(dropFeather, 700);
+    setInterval(dropFeather, 2100);
     return true;
   }
 
-  // Hemen dene, DOM hazır değilse ve load sonrası tekrar dene
   if (!mountRaven()) {
     document.addEventListener("DOMContentLoaded", mountRaven);
     window.addEventListener("load", mountRaven);
