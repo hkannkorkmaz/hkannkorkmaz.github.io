@@ -1,14 +1,18 @@
 (function () {
   if (window.innerWidth < 850) return;
 
-  function initGothicRaven() {
-    const sidebar = document.getElementById("sidebar");
-    const profileWrapper = sidebar ? sidebar.querySelector(".profile-wrapper") : null;
-    if (!sidebar || !profileWrapper) return;
+  function mountRaven() {
+    if (document.getElementById("poe-cage-wrap")) return true;
 
-    profileWrapper.style.position = "relative";
+    const sidebar = document.getElementById("sidebar") || document.querySelector("aside");
+    const profileWrapper =
+      (sidebar && sidebar.querySelector(".profile-wrapper")) ||
+      document.querySelector(".profile-wrapper");
+
+    const useFixedFallback = !profileWrapper;
 
     const style = document.createElement("style");
+    style.id = "poe-raven-style";
     style.textContent = `
       @keyframes ribbonSway {
         0%, 100% { transform: rotate(-2.5deg); }
@@ -34,12 +38,12 @@
         animation: cageFeatherFall 3.2s ease-in-out forwards;
       }
       #poe-cage-wrap {
-        position: absolute;
-        top: -12px;
-        right: 10px;
+        position: ${useFixedFallback ? "fixed" : "absolute"};
+        top: ${useFixedFallback ? "28px" : "-12px"};
+        ${useFixedFallback ? "left: 165px;" : "right: 10px;"}
         width: 98px;
         height: 128px;
-        z-index: 25;
+        z-index: 9996;
         user-select: none;
         pointer-events: none;
       }
@@ -51,7 +55,9 @@
         animation: eyePulse 2.8s infinite ease-in-out;
       }
     `;
-    document.head.appendChild(style);
+    if (!document.getElementById("poe-raven-style")) {
+      document.head.appendChild(style);
+    }
 
     const cageWrap = document.createElement("div");
     cageWrap.id = "poe-cage-wrap";
@@ -70,7 +76,7 @@
         <circle cx="60" cy="7" r="4.5" fill="none" stroke="#52525b" stroke-width="2" opacity="0.65"/>
         <path d="M 55 12 L 60 5 L 65 12 Z" fill="#3f3f46" opacity="0.65"/>
 
-        <!-- Arka Çubuklar (hafif ve silik) -->
+        <!-- Arka Çubuklar -->
         <g stroke="#27272a" stroke-width="1.2" fill="none" opacity="0.35">
           <path d="M 24 54 C 24 22, 96 22, 96 54"/>
           <line x1="36" y1="28" x2="36" y2="136"/>
@@ -111,4 +117,65 @@
                 fill="url(#ribbonGrad)" stroke="#450a0a" stroke-width="0.6"/>
         </g>
 
-        <!-- Kafes Ön Çerçe
+        <!-- Kafes Ön Çerçevesi (silik/yumuşak) -->
+        <g stroke="#71717a" fill="none" opacity="0.32">
+          <path d="M 20 54 C 20 14, 100 14, 100 54" stroke-width="1.6"/>
+          <path d="M 32 54 C 32 20, 88 20, 88 54" stroke-width="0.9"/>
+          <path d="M 46 54 C 46 24, 74 24, 74 54" stroke-width="0.9"/>
+          <line x1="19" y1="54" x2="101" y2="54" stroke-width="1.8"/>
+          <line x1="20" y1="54" x2="20" y2="138" stroke-width="1.8"/>
+          <line x1="30" y1="54" x2="30" y2="138" stroke-width="0.85"/>
+          <line x1="50" y1="54" x2="50" y2="138" stroke-width="0.7"/>
+          <line x1="70" y1="54" x2="70" y2="138" stroke-width="0.7"/>
+          <line x1="90" y1="54" x2="90" y2="138" stroke-width="0.85"/>
+          <line x1="100" y1="54" x2="100" y2="138" stroke-width="1.8"/>
+        </g>
+
+        <!-- Alt Kaide -->
+        <path d="M 15 138 L 105 138 L 101 146 L 19 146 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4" opacity="0.8"/>
+        <path d="M 24 146 L 21 151 M 96 146 L 99 151" stroke="#52525b" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+    `;
+
+    if (profileWrapper) {
+      profileWrapper.style.position = "relative";
+      profileWrapper.appendChild(cageWrap);
+    } else {
+      document.body.appendChild(cageWrap);
+    }
+
+    const cagedHead = cageWrap.querySelector(".raven-head");
+
+    function dropFeather() {
+      const feather = document.createElement("div");
+      feather.className = "cage-feather";
+      feather.style.left = `${28 + Math.random() * 34}px`;
+      feather.style.top = `${56 + Math.random() * 14}px`;
+      feather.innerHTML = `
+        <svg viewBox="0 0 20 30" width="11" height="18">
+          <path d="M10 1 C4 7, 2 16, 7 25 L10 29 L11 24 C17 17, 16 7, 10 1 Z" fill="#18181b" stroke="#3f3f46" stroke-width="0.6"/>
+          <path d="M10 4 L10 28" stroke="#52525b" stroke-width="0.7"/>
+        </svg>
+      `;
+      cageWrap.appendChild(feather);
+      setTimeout(() => feather.remove(), 3300);
+    }
+
+    setInterval(() => {
+      if (cagedHead) {
+        const tilt = [-8, 0, 6, -4, 0][Math.floor(Math.random() * 5)];
+        cagedHead.style.transform = `rotate(${tilt}deg)`;
+      }
+    }, 3400);
+
+    setTimeout(dropFeather, 600);
+    setInterval(dropFeather, 1600);
+    return true;
+  }
+
+  // Hemen dene, DOM hazır değilse ve load sonrası tekrar dene
+  if (!mountRaven()) {
+    document.addEventListener("DOMContentLoaded", mountRaven);
+    window.addEventListener("load", mountRaven);
+  }
+})();
