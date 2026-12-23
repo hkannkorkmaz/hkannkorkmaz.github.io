@@ -1,13 +1,17 @@
 (function () {
-  // Mobil ekranlarda okuma alanını daraltmamak için sadece geniş ekranlarda çalışsın (istersen silebilirsin)
+  // Mobil ekranlarda okuma alanını daraltmamak için sadece geniş ekranlarda çalışsın
   if (window.innerWidth < 768) return;
+
+  const homeX = window.innerWidth - 100;
+  const homeY = window.innerHeight - 90;
 
   const cat = document.createElement("div");
   cat.id = "literary-black-cat";
+  cat.title = "Beni uyandırmak veya uyumaya göndermek için tıkla";
   cat.style.cssText = `
     position: fixed;
-    left: ${window.innerWidth - 110}px;
-    top: ${window.innerHeight - 90}px;
+    left: ${homeX}px;
+    top: ${homeY}px;
     width: 56px;
     height: 56px;
     z-index: 9999;
@@ -72,11 +76,14 @@
   const eyesOpen = document.getElementById("cat-eyes-open");
   const eyesSleep = document.getElementById("cat-eyes-sleep");
 
-  let posX = window.innerWidth - 110;
-  let posY = window.innerHeight - 90;
-  let targetX = posX;
-  let targetY = posY;
-  let state = "sleep"; // sleep, alert, walk, sit
+  let posX = homeX;
+  let posY = homeY;
+  let targetX = homeX;
+  let targetY = homeY;
+
+  // Varsayılan: Takip kapalı, kendi köşesinde uyur
+  let followMode = false;
+  let state = "sleep"; // sleep, alert, walk, sit, returning
   let idleTimer = null;
   let tick = 0;
 
@@ -85,47 +92,78 @@
     emote.style.opacity = text ? "0.9" : "0";
   }
 
-  function wakeUp() {
-    if (state === "sleep") {
-      state = "alert";
-      eyesSleep.style.display = "none";
-      eyesOpen.style.display = "block";
-      setEmote("!");
-      setTimeout(() => {
-        if (state === "alert") setEmote("");
-      }, 700);
-    }
-    resetIdleTimer();
+  function showOpenEyes() {
+    eyesSleep.style.display = "none";
+    eyesOpen.style.display = "block";
+  }
+
+  function showSleepEyes() {
+    eyesOpen.style.display = "none";
+    eyesSleep.style.display = "block";
   }
 
   function resetIdleTimer() {
     clearTimeout(idleTimer);
+    if (!followMode) return;
     idleTimer = setTimeout(() => {
-      state = "sleep";
-      eyesOpen.style.display = "none";
-      eyesSleep.style.display = "block";
-      setEmote("zZz");
-    }, 6000); // 6 saniye hareket olmazsa kıvrılıp uyur
+      if (followMode) {
+        state = "sleep";
+        showSleepEyes();
+        setEmote("zZz");
+      }
+    }, 6000);
   }
 
-  // Fare hareketini takip et (imlecin tam üstüne binmez, 65px yanında durur)
+  // Sadece followMode açıksa fareyi takip eder
   document.addEventListener("mousemove", (e) => {
-    wakeUp();
+    if (!followMode) return;
+
+    if (state === "sleep") {
+      state = "alert";
+      showOpenEyes();
+      setEmote("");
+    }
+    resetIdleTimer();
+
     const offsetX = e.clientX > posX ? -65 : 65;
     targetX = Math.max(20, Math.min(window.innerWidth - 76, e.clientX + offsetX));
     targetY = Math.max(20, Math.min(window.innerHeight - 76, e.clientY - 15));
   });
 
-  // Tıklanınca sevgi gösterisi
+  // Tıklayınca Uyandır / Köşesine Gönder & Uyut
   cat.addEventListener("click", (e) => {
     e.stopPropagation();
-    wakeUp();
-    setEmote("♥");
-    cat.style.transform = "scale(1.15)";
-    setTimeout(() => {
-      cat.style.transform = "scale(1)";
-      setEmote("");
-    }, 900);
+    cat.style.transform = "scale(1.12)";
+    setTimeout(() => (cat.style.transform = "scale(1)"), 180);
+
+    if (!followMode) {
+      // Uyan ve takip et modunu aç
+      followMode = true;
+      state = "sit";
+      showOpenEyes();
+      setEmote("♥");
+      setTimeout(() => {
+        if (followMode && state !== "sleep") setEmote("");
+      }, 900);
+      resetIdleTimer();
+    } else {
+      // Takibi bırak, kendi köşesine dön ve uyu
+      followMode = false;
+      clearTimeout(idleTimer);
+      state = "returning";
+      showOpenEyes();
+      setEmote("...");
+      targetX = window.innerWidth - 100;
+      targetY = window.innerHeight - 90;
+    }
+  });
+
+  // Pencere boyutu değişirse ev koordinatını güncelle
+  window.addEventListener("resize", () => {
+    if (!followMode && (state === "sleep" || state === "returning")) {
+      targetX = window.innerWidth - 100;
+      targetY = window.innerHeight - 90;
+    }
   });
 
   // Animasyon döngüsü
@@ -135,16 +173,20 @@
     const dy = targetY - posY;
     const dist = Math.hypot(dx, dy);
 
-    if (dist > 6 && state !== "sleep") {
-      state = "walk";
+    if (dist > 6 && (state === "walk" || state === "sit" || state === "alert" || state === "returning")) {
       posX += dx * 0.045;
       posY += dy * 0.045;
 
-      // Yönüne göre kediyi çevir
       const flip = dx < 0 ? -1 : 1;
       const bounce = Math.sin(tick * 2.5) * 3;
       svg.style.transform = `scaleX(${flip}) translateY(${bounce}px)`;
-    } else if (state === "walk") {
+    } else if (state === "returning") {
+      // Eve vardı, kıvrılıp uyu
+      state = "sleep";
+      showSleepEyes();
+      setEmote("zZz");
+      svg.style.transform = "scaleX(1) translateY(0px)";
+    } else if (followMode && state === "walk") {
       state = "sit";
       svg.style.transform = svg.style.transform.replace(/translateY\([^)]+\)/, "translateY(0px)");
     }
