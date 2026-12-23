@@ -212,11 +212,13 @@
         el,
         x: startX,
         y: startY,
-        // Daha yavaş ve gerçekçi süzülme hızı
-        vy: 0.42 + Math.random() * 0.25,
-        // Sağa sola salınım parametreleri (havada süzülme hissi)
-        swayAmp: 0.55 + Math.random() * 0.55,
-        swayFreq: 0.025 + Math.random() * 0.015,
+        // Çok daha yavaş süzülme (her monitör Hz'inde ağır iner)
+        vy: 0.16 + Math.random() * 0.1,
+        // Sola doğru açılma eğilimi (negatif değer = sola kayar)
+        vxBase: -(0.08 + Math.random() * 0.14),
+        // Daha geniş sağa-sola salınım
+        swayAmp: 0.9 + Math.random() * 0.7,
+        swayFreq: 0.018 + Math.random() * 0.01,
         phase: Math.random() * Math.PI * 2,
         // Yığının içinde rastgele ama üst üste binen zemin noktası
         landY: floorY - Math.random() * 14,
@@ -241,7 +243,11 @@
         f.y += f.vy;
         // Sinüs dalgasıyla sağa-sola süzülme (yaprak/tüy fiziği)
         const drift = Math.sin(f.age * f.swayFreq + f.phase) * f.swayAmp;
-        f.x += drift;
+        f.x += f.vxBase + drift;
+        // Sol/sağ panel dışına taşmasın
+        const maxW = featherLayer.clientWidth - 20;
+        if (f.x < 8) f.x = 8;
+        if (f.x > maxW) f.x = maxW;
 
         // Süzülme yönüne göre doğal eğim
         const tilt = drift * 48 + Math.sin(f.age * 0.04) * 18;
@@ -268,7 +274,7 @@
 
     animateFeathers();
     setTimeout(dropFeather, 500);
-    setInterval(dropFeather, 1700);
+    setInterval(dropFeather, 2600);
     return true;
   }
 
