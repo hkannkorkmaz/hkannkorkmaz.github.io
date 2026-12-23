@@ -11,7 +11,6 @@
 
     const useFixedFallback = !profileWrapper;
 
-    // Stilleri ekle
     if (!document.getElementById("poe-raven-style")) {
       const style = document.createElement("style");
       style.id = "poe-raven-style";
@@ -52,21 +51,19 @@
         }
         .poe-piling-feather {
           position: absolute;
-          width: 12px;
-          height: 20px;
+          width: 14px;
+          height: 22px;
           pointer-events: none;
-          opacity: 0;
           transform-origin: center center;
-          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+          will-change: transform, opacity;
         }
       `;
       document.head.appendChild(style);
     }
 
-    // Kafes & Kuzgun elemanı
     const cageWrap = document.createElement("div");
     cageWrap.id = "poe-cage-wrap";
-
     cageWrap.innerHTML = `
       <svg id="poe-cage-svg" viewBox="0 0 120 156" width="98" height="128" style="overflow: visible;">
         <defs>
@@ -77,11 +74,9 @@
           </linearGradient>
         </defs>
 
-        <!-- Üst Halka -->
         <circle cx="60" cy="7" r="4.5" fill="none" stroke="#52525b" stroke-width="2" opacity="0.65"/>
         <path d="M 55 12 L 60 5 L 65 12 Z" fill="#3f3f46" opacity="0.65"/>
 
-        <!-- Arka Çubuklar -->
         <g stroke="#27272a" stroke-width="1.2" fill="none" opacity="0.35">
           <path d="M 24 54 C 24 22, 96 22, 96 54"/>
           <line x1="36" y1="28" x2="36" y2="136"/>
@@ -89,10 +84,8 @@
           <line x1="84" y1="28" x2="84" y2="136"/>
         </g>
 
-        <!-- Tünek -->
         <line x1="22" y1="104" x2="98" y2="104" stroke="#3f3f46" stroke-width="2.8" stroke-linecap="round"/>
 
-        <!-- Kafesteki Net Kuzgun -->
         <g id="poe-perched-raven">
           <path d="M 41 92 L 16 122 L 24 123 L 19 131 L 31 122 L 28 130 L 44 102 Z"
                 fill="#0a0a0d" stroke="#52525b" stroke-width="1" stroke-linejoin="round"/>
@@ -116,13 +109,11 @@
                 stroke="#71717a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
         </g>
 
-        <!-- Gagadaki Kırmızı İpek Kurdele -->
         <g id="poe-ribbon-beak">
           <path d="M 82 49 C 89 62, 75 76, 84 92 C 88 100, 81 108, 78 114 L 82 110 L 85 115 C 88 107, 94 98, 89 89 C 81 74, 95 61, 85 49 Z"
                 fill="url(#ribbonGrad)" stroke="#450a0a" stroke-width="0.6"/>
         </g>
 
-        <!-- Kafes Ön Çerçevesi (silik/yumuşak) -->
         <g stroke="#71717a" fill="none" opacity="0.32">
           <path d="M 20 54 C 20 14, 100 14, 100 54" stroke-width="1.6"/>
           <path d="M 32 54 C 32 20, 88 20, 88 54" stroke-width="0.9"/>
@@ -136,7 +127,6 @@
           <line x1="100" y1="54" x2="100" y2="138" stroke-width="1.8"/>
         </g>
 
-        <!-- Alt Kaide -->
         <path d="M 15 138 L 105 138 L 101 146 L 19 146 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4" opacity="0.8"/>
         <path d="M 24 146 L 21 151 M 96 146 L 99 151" stroke="#52525b" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
       </svg>
@@ -149,7 +139,6 @@
       document.body.appendChild(cageWrap);
     }
 
-    // Tüylerin düşeceği ve sosyal medya ikonlarının üstünde birikeceği katman
     const hostEl = sidebar || document.body;
     const featherLayer = document.createElement("div");
     featherLayer.id = "poe-feather-layer";
@@ -160,98 +149,116 @@
     hostEl.appendChild(featherLayer);
 
     const cagedHead = cageWrap.querySelector(".raven-head");
-    const MAX_FEATHERS = 10;
-    let piledFeathers = [];
+
+    const MAX_FEATHERS = 26;
+    let activeFeathers = [];
     let isClearing = false;
 
-    function getDropMetrics() {
-      const hostRect = featherLayer.getBoundingClientRect();
-      const cageRect = cageWrap.getBoundingClientRect();
-
-      const startX = cageRect.left - hostRect.left + 28 + Math.random() * 34;
-      const startY = cageRect.top - hostRect.top + 64 + Math.random() * 14;
-
-      // Sosyal medya ikonlarının (.sidebar-bottom) hemen üstüne hizala
-      const bottomBar = hostEl.querySelector(".sidebar-bottom");
-      let landY = hostRect.height - 92;
-      if (bottomBar) {
-        const bottomRect = bottomBar.getBoundingClientRect();
-        if (bottomRect.top > hostRect.top + 160) {
-          landY = bottomRect.top - hostRect.top - 22;
-        }
-      }
-
-      // İkonların üstünde genişçe yayılıp birikmesi için X aralığı
-      const minX = 18;
-      const maxX = Math.max(minX + 60, hostRect.width - 36);
-      const endX = minX + Math.random() * (maxX - minX);
-      const endY = landY + (Math.random() * 10 - 5);
-
-      return { startX, startY, endX, endY };
-    }
-
     function clearPile() {
-      if (isClearing || piledFeathers.length === 0) return;
+      if (isClearing || activeFeathers.length === 0) return;
       isClearing = true;
-      const snapshot = piledFeathers.slice();
-      piledFeathers = [];
+      const snapshot = activeFeathers.slice();
+      activeFeathers = [];
 
-      // Yumuşakça silinerek temizlensin
-      snapshot.forEach((el, idx) => {
+      snapshot.forEach((f, idx) => {
         setTimeout(() => {
-          el.style.transition = "opacity 0.9s ease";
-          el.style.opacity = "0";
-        }, idx * 70);
+          f.el.style.transition = "opacity 1s ease";
+          f.el.style.opacity = "0";
+        }, idx * 45);
       });
 
       setTimeout(() => {
-        snapshot.forEach((el) => el.remove());
+        snapshot.forEach((f) => f.el.remove());
         isClearing = false;
-      }, snapshot.length * 70 + 1000);
+      }, snapshot.length * 45 + 1100);
     }
 
     function dropFeather() {
       if (isClearing) return;
 
-      const { startX, startY, endX, endY } = getDropMetrics();
-      const feather = document.createElement("div");
-      feather.className = "poe-piling-feather";
-      feather.style.left = `${startX}px`;
-      feather.style.top = `${startY}px`;
-      feather.innerHTML = `
-        <svg viewBox="0 0 20 30" width="12" height="20">
+      const hostRect = featherLayer.getBoundingClientRect();
+      const cageRect = cageWrap.getBoundingClientRect();
+
+      const startX = cageRect.left - hostRect.left + 26 + Math.random() * 38;
+      const startY = cageRect.top - hostRect.top + 64 + Math.random() * 14;
+
+      // Sosyal medya ikonlarının tam altına/zeminine indir
+      const bottomBar = hostEl.querySelector(".sidebar-bottom");
+      let floorY = hostRect.height - 26;
+      if (bottomBar) {
+        const bottomRect = bottomBar.getBoundingClientRect();
+        if (bottomRect.bottom > hostRect.top + 180) {
+          floorY = bottomRect.bottom - hostRect.top - 10;
+        }
+      }
+
+      // İkonların altında yatayda üst üste yığılma
+      const el = document.createElement("div");
+      el.className = "poe-piling-feather";
+      el.style.left = "0px";
+      el.style.top = "0px";
+      el.style.opacity = "0.85";
+      el.innerHTML = `
+        <svg viewBox="0 0 20 30" width="14" height="22">
           <path d="M10 1 C4 7, 2 16, 7 25 L10 29 L11 24 C17 17, 16 7, 10 1 Z"
                 fill="#18181b" stroke="#52525b" stroke-width="0.65"/>
           <path d="M10 4 L10 28" stroke="#71717a" stroke-width="0.65"/>
         </svg>
       `;
 
-      const startRot = Math.round(Math.random() * 60 - 30);
-      const endRot = Math.round(Math.random() * 130 - 65);
-      const duration = 3.4 + Math.random() * 1.2;
+      featherLayer.appendChild(el);
 
-      feather.style.transform = `translate(0px, 0px) rotate(${startRot}deg)`;
-      featherLayer.appendChild(feather);
-      piledFeathers.push(feather);
+      const feather = {
+        el,
+        x: startX,
+        y: startY,
+        // Daha yavaş ve gerçekçi süzülme hızı
+        vy: 0.42 + Math.random() * 0.25,
+        // Sağa sola salınım parametreleri (havada süzülme hissi)
+        swayAmp: 0.55 + Math.random() * 0.55,
+        swayFreq: 0.025 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        // Yığının içinde rastgele ama üst üste binen zemin noktası
+        landY: floorY - Math.random() * 14,
+        rot: Math.random() * 360,
+        landed: false,
+        age: 0
+      };
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          feather.style.transition = `
-            transform ${duration}s cubic-bezier(0.28, 0.55, 0.45, 1),
-            opacity 0.5s ease
-          `;
-          feather.style.opacity = "0.82";
-          feather.style.transform = `translate(${endX - startX}px, ${endY - startY}px) rotate(${endRot}deg)`;
-        });
-      });
+      activeFeathers.push(feather);
 
-      // Maksimum sayıya ulaşınca biraz beklet, sonra yumuşakça temizle
-      if (piledFeathers.length >= MAX_FEATHERS) {
-        setTimeout(clearPile, duration * 1000 + 2800);
+      if (activeFeathers.length >= MAX_FEATHERS) {
+        setTimeout(clearPile, 4500);
       }
     }
 
-    // Ara sıra kafasını eğer
+    function animateFeathers() {
+      for (let i = 0; i < activeFeathers.length; i++) {
+        const f = activeFeathers[i];
+        if (f.landed) continue;
+
+        f.age += 1;
+        f.y += f.vy;
+        // Sinüs dalgasıyla sağa-sola süzülme (yaprak/tüy fiziği)
+        const drift = Math.sin(f.age * f.swayFreq + f.phase) * f.swayAmp;
+        f.x += drift;
+
+        // Süzülme yönüne göre doğal eğim
+        const tilt = drift * 48 + Math.sin(f.age * 0.04) * 18;
+
+        if (f.y >= f.landY) {
+          f.y = f.landY;
+          f.landed = true;
+          // Yerde yatay/çapraz üst üste dursun
+          f.rot = (Math.random() * 140 - 70);
+          f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.rot}deg)`;
+        } else {
+          f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${tilt}deg)`;
+        }
+      }
+      requestAnimationFrame(animateFeathers);
+    }
+
     setInterval(() => {
       if (cagedHead) {
         const tilt = [-8, 0, 6, -4, 0][Math.floor(Math.random() * 5)];
@@ -259,9 +266,9 @@
       }
     }, 3400);
 
-    // Düzenli akış
-    setTimeout(dropFeather, 700);
-    setInterval(dropFeather, 2100);
+    animateFeathers();
+    setTimeout(dropFeather, 500);
+    setInterval(dropFeather, 1700);
     return true;
   }
 
